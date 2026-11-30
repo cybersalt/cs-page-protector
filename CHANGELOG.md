@@ -2,6 +2,11 @@
 
 All notable changes to Cybersalt Page Protector are documented here. Only released versions are listed. People whose ideas or reports shaped a change are credited on that entry.
 
+## [Unreleased]
+
+### 🚀 New
+- **Event Log**: filter by a date range (From date / To date, in your own time zone) and by entry ID, next to the existing time-range presets.
+
 ## [1.0.0] - 2026-11-12
 
 The first stable release. Page Protector began as a group effort on the Joomla live stream [WMW #355](https://www.youtube.com/watch?v=GRC-g6ahzgQ) on 7 October 2026, with ideas from the people watching, and it stays free.

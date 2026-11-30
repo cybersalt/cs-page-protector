@@ -37,6 +37,29 @@
             <option value="30d">COM_CSPAGEPROTECTOR_FILTER_SINCE_30D</option>
         </field>
 
+        <!-- Dates in the admin's own time zone; LogsModel converts to UTC. -->
+        <field
+            name="created_from"
+            type="calendar"
+            label="COM_CSPAGEPROTECTOR_FILTER_DATE_FROM"
+            hint="COM_CSPAGEPROTECTOR_FILTER_DATE_FROM"
+            format="%Y-%m-%d"
+            translateformat="false"
+            showtime="false"
+            onchange="this.form.submit();"
+        />
+
+        <field
+            name="created_to"
+            type="calendar"
+            label="COM_CSPAGEPROTECTOR_FILTER_DATE_TO"
+            hint="COM_CSPAGEPROTECTOR_FILTER_DATE_TO"
+            format="%Y-%m-%d"
+            translateformat="false"
+            showtime="false"
+            onchange="this.form.submit();"
+        />
+
         <field
             name="menu_item"
             type="Logmenuitem"
@@ -67,6 +90,16 @@
             type="text"
             label="COM_CSPAGEPROTECTOR_FILTER_UA"
             hint="COM_CSPAGEPROTECTOR_FILTER_UA_HINT"
+            onchange="this.form.submit();"
+        />
+
+        <field
+            name="id"
+            type="number"
+            label="COM_CSPAGEPROTECTOR_FILTER_ID"
+            hint="COM_CSPAGEPROTECTOR_FILTER_ID"
+            min="1"
+            step="1"
             onchange="this.form.submit();"
         />
     </fields>

@@ -51,7 +51,7 @@ final class LogsModel extends ListModel
                 'menu_item_id', 'a.menu_item_id',
                 'menu_title', 'm.title',
                 // Filter-only keys
-                'menu_item', 'since', 'ua',
+                'menu_item', 'since', 'ua', 'created_from', 'created_to',
             ];
         }
 
@@ -80,7 +80,7 @@ final class LogsModel extends ListModel
      */
     protected function getStoreId($id = '')
     {
-        foreach (['search', 'event', 'menu_item', 'ip', 'url', 'ua', 'since'] as $key) {
+        foreach (['search', 'event', 'menu_item', 'ip', 'url', 'ua', 'since', 'created_from', 'created_to', 'id'] as $key) {
             $id .= ':' . $this->getState('filter.' . $key);
         }
 
@@ -161,6 +161,28 @@ final class LogsModel extends ListModel
         if ($sinceCutoff !== null) {
             $query->where($db->quoteName('a.created') . ' >= :since')
                 ->bind(':since', $sinceCutoff);
+        }
+
+        // From and to are whole days in the admin's time zone, both included.
+        $from = self::dayStartUtc((string) $this->getState('filter.created_from'));
+        $to   = self::dayStartUtc((string) $this->getState('filter.created_to'), 1);
+
+        if ($from !== null) {
+            $query->where($db->quoteName('a.created') . ' >= :datefrom')
+                ->bind(':datefrom', $from);
+        }
+
+        if ($to !== null) {
+            $query->where($db->quoteName('a.created') . ' < :dateto')
+                ->bind(':dateto', $to);
+        }
+
+        $id = (string) $this->getState('filter.id');
+
+        if ($id !== '' && ctype_digit($id)) {
+            $filterId = (int) $id;
+            $query->where($db->quoteName('a.id') . ' = :filterid')
+                ->bind(':filterid', $filterId, ParameterType::INTEGER);
         }
 
         $ordering  = (string) $this->getState('list.ordering', 'a.created');
@@ -309,6 +331,36 @@ final class LogsModel extends ListModel
             '30d'   => Factory::getDate('-30 days')->toSql(),
             default => null,
         };
+    }
+
+    /**
+     * Start of a day picked in the date filter, as UTC SQL time. The day is
+     * read in the current user's time zone, the one the list shows dates in.
+     *
+     * @param   string   $date     YYYY-MM-DD, or '' for no filter.
+     * @param   integer  $addDays  Days to add (1 gives the end of an inclusive "to" day).
+     *
+     * @return  string|null  Null when empty or not a real date.
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    public static function dayStartUtc(string $date, int $addDays = 0): ?string
+    {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', trim($date), $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            return null;
+        }
+
+        try {
+            $day = new \DateTimeImmutable($m[0] . ' 00:00:00', Factory::getApplication()->getIdentity()->getTimezone());
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        if ($addDays !== 0) {
+            $day = $day->modify('+' . $addDays . ' day');
+        }
+
+        return $day->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
     }
 
     /**

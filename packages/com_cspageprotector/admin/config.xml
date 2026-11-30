@@ -296,6 +296,61 @@
         />
     </fieldset>
 
+    <!-- Empty = the template's look. StyleHelper prints only what is set. -->
+    <fieldset
+        name="styling"
+        label="COM_CSPAGEPROTECTOR_FIELDSET_STYLING"
+        description="COM_CSPAGEPROTECTOR_FIELDSET_STYLING_DESC"
+        addfieldprefix="Cybersalt\Component\Cspageprotector\Administrator\Field"
+    >
+        <field
+            name="brand_styling"
+            type="Brandheader"
+            subtitle="COM_CSPAGEPROTECTOR_FIELDSET_STYLING_SUBTITLE"
+        />
+
+        <field
+            name="styling_challenge_spacer"
+            type="spacer"
+            label="COM_CSPAGEPROTECTOR_STYLING_CHALLENGE_HEADING"
+            class="text fw-bold"
+        />
+
+        <field name="challenge_card_bg" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BG_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="challenge_text_color" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_TEXT_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="challenge_heading_color" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_HEADING_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="challenge_border_color" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BORDER_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="challenge_border_radius" type="number" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_RADIUS_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_PX_DESC" min="0" max="200" step="1" filter="cmd" />
+        <field name="challenge_max_width" type="number" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_WIDTH_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_PX_DESC" min="200" max="2000" step="10" filter="cmd" />
+        <field name="challenge_button_bg" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BUTTON_BG_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="challenge_button_color" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BUTTON_TEXT_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+
+        <field
+            name="styling_module_spacer"
+            type="spacer"
+            label="COM_CSPAGEPROTECTOR_STYLING_MODULE_HEADING"
+            class="text fw-bold"
+        />
+
+        <field name="module_bg" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BG_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="module_text_color" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_TEXT_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="module_border_color" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BORDER_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="module_button_bg" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BUTTON_BG_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+        <field name="module_button_color" type="color" label="COM_CSPAGEPROTECTOR_FIELD_STYLE_BUTTON_TEXT_LABEL" description="COM_CSPAGEPROTECTOR_FIELD_STYLE_EMPTY_DESC" default="" filter="string" />
+
+        <!-- raw: a string filter mangles selectors; StyleHelper escapes "<". -->
+        <field
+            name="custom_css"
+            type="textarea"
+            label="COM_CSPAGEPROTECTOR_FIELD_CUSTOM_CSS_LABEL"
+            description="COM_CSPAGEPROTECTOR_FIELD_CUSTOM_CSS_DESC"
+            hint="COM_CSPAGEPROTECTOR_FIELD_CUSTOM_CSS_HINT"
+            rows="10"
+            class="font-monospace"
+            filter="raw"
+        />
+    </fieldset>
+
     <fieldset
         name="exemptions"
         label="COM_CSPAGEPROTECTOR_FIELDSET_EXEMPTIONS"

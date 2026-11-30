@@ -10,12 +10,15 @@
 
 \defined('_JEXEC') or die;
 
+use Cybersalt\Component\Cspageprotector\Administrator\Helper\ProtectionHelper;
+use Cybersalt\Component\Cspageprotector\Administrator\Helper\StyleHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_cspageprotector');
 $wa->useStyle('com_cspageprotector.challenge')->useScript('com_cspageprotector.challenge');
+StyleHelper::apply($wa, ProtectionHelper::getParams(), 'com_cspageprotector.challenge');
 ?>
 <div class="cspp-challenge">
     <div class="cspp-challenge-card">

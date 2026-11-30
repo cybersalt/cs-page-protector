@@ -17,6 +17,7 @@ use Cybersalt\Component\Cspageprotector\Administrator\Helper\DisplayHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\IpHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\LogHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\ProtectionHelper;
+use Cybersalt\Component\Cspageprotector\Administrator\Helper\StyleHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\VerificationHelper;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
@@ -282,6 +283,7 @@ final class Cspageprotector extends CMSPlugin implements SubscriberInterface
             $wa->getRegistry()->addExtensionRegistryFile('com_cspageprotector');
             $wa->useStyle('com_cspageprotector.module');
             $wa->useScript('com_cspageprotector.module');
+            StyleHelper::apply($wa, $params, 'com_cspageprotector.module');
         }
 
         $e = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');

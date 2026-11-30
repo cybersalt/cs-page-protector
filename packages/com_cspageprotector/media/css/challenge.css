@@ -1,7 +1,8 @@
 /*
  * Cybersalt Page Protector - challenge page.
  * Inherits the site template's fonts and colours; only layout is set here so
- * the challenge looks native on any template, light or dark.
+ * the challenge looks native on any template, light or dark. Options >
+ * Styling sets the --cspp-* variables (each falls back to the look below).
  */
 
 .cspp-challenge {
@@ -12,10 +13,12 @@
 
 .cspp-challenge-card {
     width: 100%;
-    max-width: 34rem;
+    max-width: var(--cspp-card-max-width, 34rem);
     padding: 2rem;
-    border: 1px solid rgba(127, 127, 127, 0.35);
-    border-radius: 0.75rem;
+    border: 1px solid var(--cspp-card-border, rgba(127, 127, 127, 0.35));
+    border-radius: var(--cspp-card-radius, 0.75rem);
+    background: var(--cspp-card-bg, transparent);
+    color: var(--cspp-card-color, inherit);
     text-align: center;
 }
 

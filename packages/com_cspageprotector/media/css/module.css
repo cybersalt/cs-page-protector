@@ -1,10 +1,15 @@
 /*
  * Cybersalt Page Protector - placeholder shown in place of a protected
  * module's content. Layout only; colours and fonts come from the template.
+ * Options > Styling sets the --cspp-module-* variables.
  */
 
 .cspp-module-locked {
-    padding: 0.75rem 0;
+    padding: var(--cspp-module-padding, 0.75rem 0);
+    border: var(--cspp-module-border-width, 0) solid var(--cspp-module-border, transparent);
+    border-radius: var(--cspp-module-radius, 0);
+    background: var(--cspp-module-bg, transparent);
+    color: var(--cspp-module-color, inherit);
 }
 
 .cspp-module-locked-text {

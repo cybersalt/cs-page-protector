@@ -148,6 +148,11 @@ final class HtmlView extends BaseHtmlView
                 );
         }
 
+        $toolbar->linkButton('cspp-support', 'COM_CSPAGEPROTECTOR_SUBMENU_SUPPORT')
+            ->url(Route::_('index.php?option=com_cspageprotector&view=support', false))
+            ->icon('icon-envelope')
+            ->buttonClass('btn btn-secondary');
+
         if (PermissionHelper::canAdmin() || $this->getCurrentUser()->authorise('core.options', 'com_cspageprotector')) {
             $toolbar->preferences('com_cspageprotector');
         }

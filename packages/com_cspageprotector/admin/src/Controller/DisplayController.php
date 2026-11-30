@@ -42,7 +42,7 @@ final class DisplayController extends BaseController
 
         $view = $this->input->getCmd('view', $this->default_view);
 
-        if (!\in_array($view, ['dashboard', 'logs'], true)) {
+        if (!\in_array($view, ['dashboard', 'logs', 'support'], true)) {
             $this->input->set('view', $this->default_view);
         }
 

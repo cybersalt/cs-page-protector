@@ -334,6 +334,10 @@ $supportUrl   = SupportHelper::getUrl();
                     <h3 class="h6"><?php echo $this->escape(Text::_('COM_CSPAGEPROTECTOR_SUPPORT_COMMUNITY_HEADING')); ?></h3>
                     <p><?php echo $this->escape(Text::_('COM_CSPAGEPROTECTOR_SUPPORT_COMMUNITY_BODY')); ?></p>
                     <ul class="list-unstyled mb-0">
+                        <li class="mb-1">
+                            <span class="icon-comment" aria-hidden="true"></span>
+                            <a href="<?php echo Route::_('index.php?option=com_cspageprotector&view=support'); ?>"><?php echo $this->escape(Text::_('COM_CSPAGEPROTECTOR_SUPPORT_SEND_MESSAGE')); ?></a>
+                        </li>
                         <?php if ($supportEmail !== '') : ?>
                             <li class="mb-1">
                                 <span class="icon-envelope" aria-hidden="true"></span>

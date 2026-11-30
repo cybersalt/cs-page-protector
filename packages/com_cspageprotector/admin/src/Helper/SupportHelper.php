@@ -13,7 +13,11 @@ namespace Cybersalt\Component\Cspageprotector\Administrator\Helper;
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
+use Joomla\CMS\Version;
+use Joomla\Database\DatabaseInterface;
 
 /**
  * Builds the "please contact support" sentence used anywhere the extension
@@ -73,6 +77,94 @@ final class SupportHelper
         $url = trim((string) ComponentHelper::getParams('com_cspageprotector')->get('support_url', self::DEFAULT_URL));
 
         return preg_match('#^https?://#i', $url) ? $url : '';
+    }
+
+    /**
+     * Whether support still goes to Cybersalt (the free-support note on the
+     * Support screen describes Cybersalt's own support).
+     *
+     * @return  boolean
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    public static function isCybersalt(): bool
+    {
+        return strcasecmp(self::getEmail(), self::DEFAULT_EMAIL) === 0;
+    }
+
+    /**
+     * The site details a support message carries, listed on the Support
+     * screen so the sender sees exactly what goes. No IP addresses, keys or
+     * other secrets.
+     *
+     * @return  array<string, string>  Detail key => value.
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    public static function getSiteDetails(): array
+    {
+        $params  = ProtectionHelper::getParams();
+        $captcha = CaptchaHelper::getConfiguredPlugin($params);
+        $problem = CaptchaHelper::getProblem($captcha);
+        $version = 'unknown';
+
+        try {
+            $db    = Factory::getContainer()->get(DatabaseInterface::class);
+            $query = $db->createQuery()
+                ->select($db->quoteName('manifest_cache'))
+                ->from($db->quoteName('#__extensions'))
+                ->where($db->quoteName('type') . ' = ' . $db->quote('package'))
+                ->where($db->quoteName('element') . ' = ' . $db->quote('pkg_cspageprotector'));
+            $version = (string) (json_decode((string) $db->setQuery($query)->loadResult(), true)['version'] ?? 'unknown');
+        } catch (\Throwable $e) {
+            // The rest of the details still help.
+        }
+
+        return [
+            'site'       => rtrim(Uri::root(), '/'),
+            'version'    => $version,
+            'joomla'     => (new Version())->getShortVersion(),
+            'php'        => PHP_VERSION,
+            'captcha'    => $captcha . ($problem !== CaptchaHelper::PROBLEM_NONE ? ' (' . $problem . ')' : ' (ok)'),
+            'mode'       => (string) $params->get('protection_mode', ProtectionHelper::MODE_SELECTED),
+            'menu_items' => (string) \count(ProtectionHelper::getMenuItemIds($params)),
+            'views'      => (string) \count(ProtectionHelper::getProtectedViews($params)),
+            'modules'    => (string) (\count((array) $params->get('protect_modules', [])) + \count((array) $params->get('protect_positions', []))),
+        ];
+    }
+
+    /**
+     * The site details as the plain-text block at the end of a support
+     * message (English, for whoever answers it).
+     *
+     * @param   array<string, string>  $details  From getSiteDetails().
+     *
+     * @return  string
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    public static function detailsText(array $details): string
+    {
+        $labels = [
+            'site'       => 'Site',
+            'version'    => 'Page Protector',
+            'joomla'     => 'Joomla version',
+            'php'        => 'PHP version',
+            'captcha'    => 'Captcha plugin',
+            'mode'       => 'Protection mode',
+            'menu_items' => 'Protected menu items',
+            'views'      => 'Protected views',
+            'modules'    => 'Protected modules and positions',
+            'sender'     => 'Submitted by',
+            'reply_to'   => 'Reply to',
+        ];
+        $text   = "Site details\n------------\n";
+
+        foreach ($details as $key => $value) {
+            $text .= str_pad(($labels[$key] ?? $key) . ':', 34) . $value . "\n";
+        }
+
+        return $text;
     }
 
     /**

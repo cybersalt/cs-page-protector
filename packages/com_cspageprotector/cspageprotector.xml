@@ -66,6 +66,7 @@
         <submenu>
             <menu link="option=com_cspageprotector&amp;view=dashboard">COM_CSPAGEPROTECTOR_SUBMENU_DASHBOARD</menu>
             <menu link="option=com_cspageprotector&amp;view=logs">COM_CSPAGEPROTECTOR_SUBMENU_LOGS</menu>
+            <menu link="option=com_cspageprotector&amp;view=support">COM_CSPAGEPROTECTOR_SUBMENU_SUPPORT</menu>
             <menu link="option=com_config&amp;view=component&amp;component=com_cspageprotector">COM_CSPAGEPROTECTOR_SUBMENU_OPTIONS</menu>
         </submenu>
         <files folder="admin">

@@ -5,6 +5,7 @@ All notable changes to Cybersalt Page Protector are documented here. Only releas
 ## [Unreleased]
 
 ### 🚀 New
+- **Also protect these views** is now a picker: choose views from a list, grouped by component, instead of typing `component:view`. Views that have to stay open (login, payment returns and so on) aren't offered. The typed box stays below it as **Other views (typed)** for anything the list can't show, and views you already typed keep working.
 - **Event Log**: filter by a date range (From date / To date, in your own time zone) and by entry ID, next to the existing time-range presets.
 
 ## [1.0.0] - 2026-11-12

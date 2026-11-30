@@ -52,9 +52,24 @@
         </field>
 
         <field
+            name="protect_views_list"
+            type="Componentviews"
+            label="COM_CSPAGEPROTECTOR_FIELD_PROTECT_VIEWS_LABEL"
+            description="COM_CSPAGEPROTECTOR_FIELD_PROTECT_VIEWS_LIST_DESC"
+            multiple="true"
+            layout="joomla.form.field.groupedlist-fancy-select"
+            filter="array"
+            validate="Protectviews"
+            message="COM_CSPAGEPROTECTOR_FIELD_PROTECT_VIEWS_INVALID"
+            showon="protection_mode:selected"
+        />
+
+        <!-- Typed entries, for views the picker can't list. Saved before the
+             picker existed, so existing lists keep working. -->
+        <field
             name="protect_views"
             type="textarea"
-            label="COM_CSPAGEPROTECTOR_FIELD_PROTECT_VIEWS_LABEL"
+            label="COM_CSPAGEPROTECTOR_FIELD_PROTECT_VIEWS_TYPED_LABEL"
             description="COM_CSPAGEPROTECTOR_FIELD_PROTECT_VIEWS_DESC"
             hint="COM_CSPAGEPROTECTOR_FIELD_PROTECT_VIEWS_HINT"
             rows="3"

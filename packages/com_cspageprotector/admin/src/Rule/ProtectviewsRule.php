@@ -49,7 +49,18 @@ final class ProtectviewsRule extends FormRule
             return true;
         }
 
-        // Options sends a string; the Web Services API can send anything.
+        // The picker sends a list of strings, the typed box a string; the
+        // Web Services API can send anything.
+        if (\is_array($value) && (string) $element['multiple'] === 'true') {
+            foreach ($value as $entry) {
+                if (!\is_string($entry)) {
+                    return false;
+                }
+            }
+
+            $value = implode("\n", $value);
+        }
+
         if (!\is_string($value)) {
             return false;
         }

@@ -317,8 +317,9 @@ final class ProtectionHelper
 
     /**
      * "Also protect these views" ("selected" mode only): component:view
-     * entries, lower case. Invalid and refused entries are left out (Options
-     * refuses to save them, see ProtectviewsRule).
+     * entries, lower case, from the picker and the typed box together.
+     * Invalid and refused entries are left out (Options refuses to save them,
+     * see ProtectviewsRule).
      *
      * @param   Registry  $params  Component params.
      *
@@ -332,7 +333,9 @@ final class ProtectionHelper
             return [];
         }
 
-        return self::parseViewList((string) $params->get('protect_views', ''))['valid'];
+        $picked = array_filter((array) $params->get('protect_views_list', []), 'is_string');
+
+        return self::parseViewList(implode("\n", $picked) . "\n" . (string) $params->get('protect_views', ''))['valid'];
     }
 
     /**

@@ -15,6 +15,7 @@
     <files>
         <folder plugin="cspageprotector">services</folder>
         <folder>src</folder>
+        <filename>integrity.json</filename>
     </files>
 
         <languages folder="language">

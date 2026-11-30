@@ -7,6 +7,7 @@ All notable changes to Cybersalt Page Protector are documented here. Only releas
 ### 🚀 New
 - **Styling tab** in Options: background, text, heading, border and button colours, corner rounding and width for the check page, and background, text, border and button colours for the module placeholder, plus a **Custom CSS** box. Everything is empty by default, so your template's look stays until you change something (#11).
 - **Also protect these views** is now a picker: choose views from a list, grouped by component, instead of typing `component:view`. Views that have to stay open (login, payment returns and so on) aren't offered. The typed box stays below it as **Other views (typed)** for anything the list can't show, and views you already typed keep working.
+- **File check on the dashboard**: Page Protector now ships a list of its own files and checks them. If an install or update didn't finish (a file missing, empty or different), the dashboard says so in a red or yellow box and tells you to install the same package again.
 - **Error messages in the admin** (passes couldn't be reset, notice couldn't be accepted, captcha plugin couldn't be enabled) now end with who to contact, from Options > Support. Visitors never see support details.
 - **Event Log**: filter by a date range (From date / To date, in your own time zone) and by entry ID, next to the existing time-range presets.
 

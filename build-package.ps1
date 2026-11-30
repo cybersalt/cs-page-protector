@@ -86,9 +86,17 @@ $childExtensions = @(
     @{
         Name      = "plg_system_cspageprotector"
         SourceDir = Join-Path $scriptDir "packages\plg_system_cspageprotector"
-        Contents  = @("cspageprotector.xml", "services", "src", "language")
+        Contents  = @("cspageprotector.xml", "integrity.json", "services", "src", "language")
     }
 )
+
+# Shipped-file list (Joomla-Brain INTEGRITY-CHECK.md), written into each
+# extension's source folder right before it is zipped.
+$integrityTool = @(
+    (Join-Path $scriptDir '.joomla-brain\tools\integrity\New-IntegrityList.ps1'),
+    (Join-Path (Split-Path $scriptDir -Parent) 'Joomla-Brain\tools\integrity\New-IntegrityList.ps1')
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $integrityTool) { throw 'Joomla-Brain tools/integrity not found (git submodule update --init).' }
 
 $timestamp  = Get-Date -Format "yyyyMMdd_HHmm"
 $pkgZipName = "pkg_cspageprotector_v${Version}_${timestamp}.zip"
@@ -111,6 +119,8 @@ Write-Host "Building pkg_cspageprotector v$Version ..." -ForegroundColor Cyan
 #    a stable, non-timestamped filename.
 foreach ($ext in $childExtensions) {
     Write-Host "  Child: $($ext.Name)" -ForegroundColor DarkCyan
+
+    & $integrityTool -ExtensionDir $ext.SourceDir
 
     $childStage = Join-Path $scriptDir "build-child"
     if (Test-Path $childStage) { Remove-Item $childStage -Recurse -Force }

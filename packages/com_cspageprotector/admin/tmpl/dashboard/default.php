@@ -60,6 +60,9 @@ $supportUrl   = SupportHelper::getUrl();
 ?>
 <div class="cspp-dashboard">
 
+    <?php // Shipped-file check; IntegrityCheck::renderAlert() escapes it. ?>
+    <?php echo $this->integrityAlert; ?>
+
     <?php echo NoticeHelper::renderBox(); ?>
 
     <div class="alert alert-info">

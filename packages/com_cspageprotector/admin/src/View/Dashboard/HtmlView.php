@@ -14,6 +14,7 @@ namespace Cybersalt\Component\Cspageprotector\Administrator\View\Dashboard;
 
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\PermissionHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\SupportHelper;
+use Cybersalt\Component\Cspageprotector\Administrator\Integrity\IntegrityCheck;
 use Cybersalt\Component\Cspageprotector\Administrator\Model\DashboardModel;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -58,6 +59,15 @@ final class HtmlView extends BaseHtmlView
     public $canAdmin = false;
 
     /**
+     * "Installation incomplete" alert from the shipped-file check, already
+     * escaped; empty when every file matches.
+     *
+     * @var    string
+     * @since  __DEPLOY_VERSION__
+     */
+    public $integrityAlert = '';
+
+    /**
      * @param   string|null  $tpl  Template.
      *
      * @return  void
@@ -83,6 +93,18 @@ final class HtmlView extends BaseHtmlView
         $this->optionsUrl     = $model->optionsUrl();
         $this->protectionMode = (string) \Cybersalt\Component\Cspageprotector\Administrator\Helper\ProtectionHelper::getParams()->get('protection_mode', 'selected');
         $this->canAdmin       = PermissionHelper::canAdmin();
+
+        // Both parts of the package: a broken plugin breaks the product too.
+        // A failed update can break the check itself, so it must never stop
+        // the dashboard from loading.
+        try {
+            $this->integrityAlert = IntegrityCheck::renderAlert(IntegrityCheck::run([
+                'administrator/components/com_cspageprotector/integrity.json',
+                'plugins/system/cspageprotector/integrity.json',
+            ]), Text::_('COM_CSPAGEPROTECTOR'));
+        } catch (\Throwable $e) {
+            $this->integrityAlert = '';
+        }
 
         $this->addToolbar();
         $this->getDocument()->setTitle(Text::_('COM_CSPAGEPROTECTOR_TITLE_DASHBOARD'));

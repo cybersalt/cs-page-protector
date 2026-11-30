@@ -69,6 +69,27 @@ final class LogsModel extends ListModel
     protected function populateState($ordering = 'a.created', $direction = 'DESC')
     {
         parent::populateState($ordering, $direction);
+
+        // Joomla's calendar field throws on a value that isn't a date, and
+        // the filter is kept in the session, so a mistyped date would break
+        // the Event Log until the filters were cleared. Drop it instead.
+        $app     = Factory::getApplication();
+        $filters = (array) $app->getUserState($this->context . '.filter', []);
+        $changed = false;
+
+        foreach (['created_from', 'created_to'] as $key) {
+            $value = (string) ($filters[$key] ?? '');
+
+            if ($value !== '' && self::dayStartUtc($value) === null) {
+                $filters[$key] = '';
+                $changed       = true;
+                $this->setState('filter.' . $key, '');
+            }
+        }
+
+        if ($changed) {
+            $app->setUserState($this->context . '.filter', $filters);
+        }
     }
 
     /**

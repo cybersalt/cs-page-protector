@@ -16,6 +16,7 @@ use Cybersalt\Component\Cspageprotector\Administrator\Helper\CaptchaHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\NoticeHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\PermissionHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\ProtectionHelper;
+use Cybersalt\Component\Cspageprotector\Administrator\Helper\SupportHelper;
 use Cybersalt\Component\Cspageprotector\Administrator\Helper\VerificationHelper;
 use Joomla\CMS\Access\Exception\NotAllowed;
 use Joomla\CMS\Language\Text;
@@ -52,7 +53,7 @@ final class DashboardController extends BaseController
             $this->setMessage(Text::_('COM_CSPAGEPROTECTOR_RESET_PASSES_DONE'));
         } catch (\Throwable $e) {
             Log::add('cs-page-protector reset passes failed: ' . $e->getMessage(), Log::ERROR, 'com_cspageprotector');
-            $this->setMessage(Text::_('COM_CSPAGEPROTECTOR_RESET_PASSES_FAILED'), 'error');
+            $this->setMessage(Text::_('COM_CSPAGEPROTECTOR_RESET_PASSES_FAILED') . ' ' . htmlspecialchars(SupportHelper::getContactSentence(), ENT_QUOTES, 'UTF-8'), 'error');
         }
 
         $this->setRedirect(Route::_('index.php?option=com_cspageprotector&view=dashboard', false));
@@ -76,7 +77,7 @@ final class DashboardController extends BaseController
             $this->setMessage(Text::_('COM_CSPAGEPROTECTOR_NOTICE_ACCEPTED_DONE'));
         } catch (\Throwable $e) {
             Log::add('cs-page-protector accept notice failed: ' . $e->getMessage(), Log::ERROR, 'com_cspageprotector');
-            $this->setMessage(Text::_('COM_CSPAGEPROTECTOR_NOTICE_ACCEPT_FAILED'), 'error');
+            $this->setMessage(Text::_('COM_CSPAGEPROTECTOR_NOTICE_ACCEPT_FAILED') . ' ' . htmlspecialchars(SupportHelper::getContactSentence(), ENT_QUOTES, 'UTF-8'), 'error');
         }
 
         // Back to the admin page the button was on.
@@ -111,7 +112,7 @@ final class DashboardController extends BaseController
             $this->setMessage(Text::sprintf('COM_CSPAGEPROTECTOR_CAPTCHA_ENABLED', $captcha));
         } catch (\Throwable $e) {
             Log::add('cs-page-protector enable captcha failed: ' . $e->getMessage(), Log::ERROR, 'com_cspageprotector');
-            $this->setMessage(Text::sprintf('COM_CSPAGEPROTECTOR_CAPTCHA_ENABLE_FAILED', $captcha), 'error');
+            $this->setMessage(Text::sprintf('COM_CSPAGEPROTECTOR_CAPTCHA_ENABLE_FAILED', $captcha) . ' ' . htmlspecialchars(SupportHelper::getContactSentence(), ENT_QUOTES, 'UTF-8'), 'error');
         }
 
         $this->setRedirect($this->adminReturnUrl());

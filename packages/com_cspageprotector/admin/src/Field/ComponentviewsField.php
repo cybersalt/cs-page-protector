@@ -27,20 +27,20 @@ use Joomla\Database\DatabaseInterface;
  * returns, com_ajax...) are left out. A saved value that is no longer
  * found stays listed, so saving Options never drops it.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  1.1.0
  */
 final class ComponentviewsField extends GroupedlistField
 {
     /**
      * @var    string
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     protected $type = 'Componentviews';
 
     /**
      * @return  array<string, object[]>
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     protected function getGroups()
     {

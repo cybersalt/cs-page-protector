@@ -2,7 +2,7 @@
 
 All notable changes to Cybersalt Page Protector are documented here. Only released versions are listed. People whose ideas or reports shaped a change are credited on that entry.
 
-## [Unreleased]
+## [1.1.0] - 2026-11-30
 
 ### 🚀 New
 - **Styling tab** in Options: background, text, heading, border and button colours, corner rounding and width for the check page, and background, text, border and button colours for the module placeholder, plus a **Custom CSS** box. Everything is empty by default, so your template's look stays until you change something (#11).

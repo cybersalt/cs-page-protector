@@ -21,7 +21,7 @@ use Joomla\Registry\Registry;
  * empty by default, and only the options that are set are printed, so the
  * template stays in charge until the site owner changes something.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  1.1.0
  */
 final class StyleHelper
 {
@@ -30,7 +30,7 @@ final class StyleHelper
      * fallback there), keyed by option name.
      *
      * @var    array<string, array{0: string, 1: string, 2: string}>  [scope, property, type]
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     private const VARIABLES = [
         'challenge_card_bg'       => ['.cspp-challenge', '--cspp-card-bg', 'color'],
@@ -48,7 +48,7 @@ final class StyleHelper
      * and module placeholders can share one).
      *
      * @var    boolean
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     private static $added = false;
 
@@ -62,7 +62,7 @@ final class StyleHelper
      *
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public static function apply(WebAssetManager $wa, Registry $params, string $dependsOn): void
     {
@@ -86,7 +86,7 @@ final class StyleHelper
      *
      * @return  string  Safe to print inside a style element.
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public static function css(Registry $params): string
     {
@@ -167,7 +167,7 @@ final class StyleHelper
      *
      * @return  string|null
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     private static function color(Registry $params, string $option): ?string
     {
@@ -184,7 +184,7 @@ final class StyleHelper
      *
      * @return  string|null
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     private static function pixels(Registry $params, string $option): ?string
     {

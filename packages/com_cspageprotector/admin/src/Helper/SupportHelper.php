@@ -85,7 +85,7 @@ final class SupportHelper
      *
      * @return  boolean
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public static function isCybersalt(): bool
     {
@@ -99,7 +99,7 @@ final class SupportHelper
      *
      * @return  array<string, string>  Detail key => value.
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public static function getSiteDetails(): array
     {
@@ -141,7 +141,7 @@ final class SupportHelper
      *
      * @return  string
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public static function detailsText(array $details): string
     {

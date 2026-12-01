@@ -27,7 +27,7 @@ use Joomla\CMS\Router\Route;
  * listed on the screen. If the site can't send mail, the message is shown
  * again so it can be copied.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  1.1.0
  */
 final class SupportController extends BaseController
 {
@@ -35,7 +35,7 @@ final class SupportController extends BaseController
      * Message types; each has a COM_CSPAGEPROTECTOR_SUPPORT_TYPE_<X> string.
      *
      * @var    string[]
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     public const TYPES = ['bug', 'feature', 'question', 'idea', 'other'];
 
@@ -44,14 +44,14 @@ final class SupportController extends BaseController
      * fixed) and for the text of a message the site couldn't send.
      *
      * @var    string
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     public const STATE = 'com_cspageprotector.support';
 
     /**
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public function submit(): void
     {

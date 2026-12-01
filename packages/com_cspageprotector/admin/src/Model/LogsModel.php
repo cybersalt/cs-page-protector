@@ -363,7 +363,7 @@ final class LogsModel extends ListModel
      *
      * @return  string|null  Null when empty or not a real date.
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public static function dayStartUtc(string $date, int $addDays = 0): ?string
     {

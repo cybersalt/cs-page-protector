@@ -25,13 +25,13 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
  * Support screen: a message form that goes to Options > Support, the site
  * details that go with it, and the free-support note.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  1.1.0
  */
 final class HtmlView extends BaseHtmlView
 {
     /**
      * @var    array<string, string>
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     public $details = [];
 
@@ -39,7 +39,7 @@ final class HtmlView extends BaseHtmlView
      * Form values kept after a refused or unsent message.
      *
      * @var    array<string, string>
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     public $data = [];
 
@@ -47,7 +47,7 @@ final class HtmlView extends BaseHtmlView
      * Full text of a message the site couldn't send, for copying.
      *
      * @var    string
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     public $unsent = '';
 
@@ -56,7 +56,7 @@ final class HtmlView extends BaseHtmlView
      *
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     public function display($tpl = null): void
     {
@@ -82,7 +82,7 @@ final class HtmlView extends BaseHtmlView
     /**
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   1.1.0
      */
     private function addToolbar(): void
     {

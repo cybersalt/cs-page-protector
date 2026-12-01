@@ -63,7 +63,7 @@ final class HtmlView extends BaseHtmlView
      * escaped; empty when every file matches.
      *
      * @var    string
-     * @since  __DEPLOY_VERSION__
+     * @since  1.1.0
      */
     public $integrityAlert = '';
 
